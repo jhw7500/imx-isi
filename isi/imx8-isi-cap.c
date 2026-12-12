@@ -314,7 +314,6 @@ void mxc_isi_cap_frame_write_done(struct mxc_isi_dev *mxc_isi)
 	vb2->state = VB2_BUF_STATE_ACTIVE;
 	list_move_tail(isi_cap->out_pending.next, &isi_cap->out_active);
 }
-EXPORT_SYMBOL_GPL(mxc_isi_cap_frame_write_done);
 
 static int cap_vb2_queue_setup(struct vb2_queue *q,
 			       unsigned int *num_buffers,
@@ -1302,7 +1301,7 @@ static int mxc_isi_cap_enum_framesizes(struct file *file, void *priv,
 		return ret;
 
 	parent = of_get_parent(isi_cap->pdev->dev.of_node);
-	if ((of_device_is_compatible(parent, "fsl,imx8mp-isi")) &&
+	if ((of_device_is_compatible(parent, "cantops,imx8mp-isi-ext")) &&
 	    (fse.max_width > ISI_2K || fse.min_width > ISI_2K) &&
 	    (isi_cap->id == 1))
 		return -EINVAL;
@@ -1355,7 +1354,7 @@ static int mxc_isi_cap_enum_frameintervals(struct file *file, void *fh,
 		return ret;
 
 	parent = of_get_parent(isi_cap->pdev->dev.of_node);
-	if (of_device_is_compatible(parent, "fsl,imx8mp-isi") &&
+	if (of_device_is_compatible(parent, "cantops,imx8mp-isi-ext") &&
 	    fie.width > ISI_2K && isi_cap->id == 1)
 		return -EINVAL;
 
@@ -1537,7 +1536,7 @@ static int mxc_isi_subdev_set_fmt(struct v4l2_subdev *sd,
 	}
 
 	parent = of_get_parent(isi_cap->pdev->dev.of_node);
-	if (of_device_is_compatible(parent, "fsl,imx8mn-isi") &&
+	if (of_device_is_compatible(parent, "cantops,imx8mn-isi-ext") &&
 	    mf->width > ISI_2K)
 		return -EINVAL;
 
@@ -1855,20 +1854,19 @@ static int isi_cap_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id isi_cap_of_match[] = {
-	{.compatible = "imx-isi-capture",},
+	{.compatible = "cantops,imx-isi-capture-ext",},
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, isi_cap_of_match);
 
-static struct platform_driver isi_cap_driver = {
+struct platform_driver isi_cap_driver = {
 	.probe  = isi_cap_probe,
 	.remove = isi_cap_remove,
 	.driver = {
 		.of_match_table = isi_cap_of_match,
-		.name		= "isi-capture",
+		.name		= "isi-capture-ext",
 	},
 };
-module_platform_driver(isi_cap_driver);
 
 MODULE_AUTHOR("Freescale Semiconductor, Inc.");
 MODULE_DESCRIPTION("IMX8 Image Sensor Interface Capture driver");

@@ -150,7 +150,6 @@ void mxc_isi_m2m_frame_write_done(struct mxc_isi_dev *mxc_isi)
 job_finish:
 	v4l2_m2m_job_finish(isi_m2m->m2m_dev, fh->m2m_ctx);
 }
-EXPORT_SYMBOL_GPL(mxc_isi_m2m_frame_write_done);
 
 static void mxc_isi_m2m_device_run(void *priv)
 {
@@ -1341,31 +1340,20 @@ static int isi_m2m_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id isi_m2m_of_match[] = {
-	{.compatible = "imx-isi-m2m",},
+	{.compatible = "cantops,imx-isi-m2m-ext",},
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, isi_m2m_of_match);
 
-static struct platform_driver isi_m2m_driver = {
+struct platform_driver isi_m2m_driver = {
 	.probe  = isi_m2m_probe,
 	.remove = isi_m2m_remove,
 	.driver = {
 		.of_match_table = isi_m2m_of_match,
-		.name		= "isi-m2m",
+		.name		= "isi-m2m-ext",
 	},
 };
 
-static int __init mxc_isi_m2m_init(void)
-{
-	return platform_driver_register(&isi_m2m_driver);
-}
-late_initcall(mxc_isi_m2m_init);
-
-static void __exit mxc_isi_m2m_exit(void)
-{
-	platform_driver_unregister(&isi_m2m_driver);
-}
-module_exit(mxc_isi_m2m_exit);
 
 MODULE_AUTHOR("Freescale Semiconductor, Inc.");
 MODULE_DESCRIPTION("IMX8 Image Sensor Interface memory to memory driver");

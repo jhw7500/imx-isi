@@ -846,14 +846,14 @@ static const struct dev_pm_ops mxc_isi_pm_ops = {
 };
 
 static const struct of_device_id mxc_isi_of_match[] = {
-	{.compatible = "fsl,imx8-isi", .data = &mxc_imx8_data },
-	{.compatible = "fsl,imx8mn-isi", .data = &mxc_imx8mn_data },
-	{.compatible = "fsl,imx8mp-isi", .data = &mxc_imx8mp_data },
+	{.compatible = "cantops,imx8-isi-ext", .data = &mxc_imx8_data },
+	{.compatible = "cantops,imx8mn-isi-ext", .data = &mxc_imx8mn_data },
+	{.compatible = "cantops,imx8mp-isi-ext", .data = &mxc_imx8mp_data },
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, mxc_isi_of_match);
 
-static struct platform_driver mxc_isi_driver = {
+struct platform_driver mxc_isi_driver = {
 	.probe		= mxc_isi_probe,
 	.remove		= mxc_isi_remove,
 	.driver = {
@@ -862,7 +862,6 @@ static struct platform_driver mxc_isi_driver = {
 		.pm		= &mxc_isi_pm_ops,
 	}
 };
-module_platform_driver(mxc_isi_driver);
 
 MODULE_AUTHOR("Freescale Semiconductor, Inc.");
 MODULE_DESCRIPTION("IMX8 Image Subsystem driver");
