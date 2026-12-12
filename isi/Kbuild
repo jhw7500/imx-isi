@@ -1,3 +1,3 @@
-# 외부 모듈 빌드 정의(시험용). 모듈 이름을 커널 내장 ISI 드라이버와 다르게 둔다.
+# 외부 모듈 빌드 정의. 모듈 이름을 커널 내장 ISI 드라이버와 다르게 둔다.
 obj-m := imx8_isi_ext.o
 imx8_isi_ext-y := imx8-isi-ext-main.o imx8-isi-core.o imx8-isi-hw.o imx8-isi-cap.o imx8-isi-m2m.o

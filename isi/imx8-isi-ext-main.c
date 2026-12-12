@@ -29,5 +29,5 @@ static void __exit isi_ext_exit(void)
 }
 module_exit(isi_ext_exit);
 
-MODULE_DESCRIPTION("IMX8 ISI ext driver (panic interrupt left off), test build");
+MODULE_DESCRIPTION("IMX8 ISI ext driver (Y/U/V panic interrupt left off)");
 MODULE_LICENSE("GPL");
