@@ -5,7 +5,7 @@ i.MX8MP ISI 캡처 드라이버를 외부 모듈(`imx8_isi_ext.ko`)로 만든 �
 ## 소스
 - 원본은 보드 커널 트리의 `drivers/staging/media/imx/`다. NXP 원본 그대로가 아니라 `isi/imx8-common.h`의 `ISI_2K`, `ISI_4K`가 이미 바뀐 상태다.
 - 처음 가져온 커밋 `850d042`는 그대로 두고, 변경은 그 뒤 커밋으로만 남긴다.
-- 원본과 동작이 다른 곳은 Y/U/V 패닉 인터럽트를 켜지 않는 것이다. 더 바꾸면 `README.md`의 표에 적는다.
+- 원본과 동작이 다른 곳은 Y/U/V 패닉 인터럽트를 켜지 않는 것과 프레임 완료 처리에서 `isi_cap->slock`도 잡는 것이다. 더 바꾸면 `README.md`의 표에 적는다.
 - `compatible`과 드라이버 이름의 `-ext`를 유지한다. `compatible`을 바꾸면 pim-package-jhw의 dtb(`tools/make_isi_dtbs.sh`)를, 드라이버 이름을 바꾸면 `cam_recovery_actions.sh`를 함께 고쳐야 한다.
 
 ## 빌드와 배포

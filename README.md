@@ -18,6 +18,9 @@ linux-imx `drivers/staging/media/imx/` 의 ISI 드라이버(core·capture·m2m)�
 | 커밋 | 내용 |
 |---|---|
 | `bb47d14` | 외부 모듈로 바꾸고 Y/U/V 버퍼 패닉 인터럽트를 켜지 않는다. 내장 드라이버로는 4채널 FHD 30 에서 이 인터럽트가 ISI 당 초당 약 9천 번 난다([pim-package-jhw#287](https://github.com/jhw7500/pim-package-jhw/issues/287)) |
+| [#3](https://github.com/jhw7500/imx-isi/issues/3) 수정 | 프레임 완료 처리(`mxc_isi_cap_frame_write_done()`)도 `isi_cap->slock` 을 잡는다. 원본은 캡처 버퍼 목록을 인터럽트와 버퍼 반환이 서로 다른 잠금으로 고쳐, 둘이 겹치면 버퍼를 잃을 수 있다 |
+
+캡처 버퍼 목록의 시험은 `bash tests/cap_list_lock_test.sh` 로 돌린다(gcc 만 있으면 되고 SDK 와 보드는 필요 없다).
 
 ## 내장 드라이버와의 관계
 
